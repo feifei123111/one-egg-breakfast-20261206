@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""One Egg, One Legendary Breakfast - entry writer
+"""Entry writer for One Egg, One Legendary Breakfast.
 
-Writes the breakfast image to MAKEFUN_OUTPUT_DIR/entry.png (the make.fun
-program/v1 artifact). Pure Python 3 standard library, deterministic:
-the same bytes on every run.
+The program copies the breakfast image bundled in this repository to
+entry.png inside the directory named by MAKEFUN_OUTPUT_DIR (default
+/output). It uses only the Python standard library and always writes
+the same bytes.
 
-The dish: one egg stretched into a golden tornado omelette swirled over
-fried rice, glossy sauce drizzle, steam, spring onions, on a rustic
-wooden table in morning light. The image is bundled in this repository
-as entry.png (896x896, 1,030,441 bytes: a whole PNG, at most 1 MiB and
-1024x1024 pixels per the gate) and is copied verbatim to the output.
+The dish stretches a single egg into a golden tornado omelette, its
+ribbons swirled over a mound of fried rice, with a glossy sauce
+drizzle, rising steam, and chopped spring onions, served on a white
+plate on a rustic wooden table in morning light. The bundled image is a whole PNG, 896 by 896
+pixels and 1,030,441 bytes, inside the gate of at most 1 MiB and
+1024 by 1024 pixels. The writer checks the PNG signature and the size
+before writing, and refuses to write anything else.
 """
 
 import os
-import shutil
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
 MAX_BYTES = 1048576
